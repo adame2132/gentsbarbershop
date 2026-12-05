@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Barbers | Gentleman's Barbershop, Cedar City</title>
+<meta name="description" content="Meet the barbers at Gentleman's Barbershop in Cedar City, Utah. See their work and book a chair.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+.profile{background:radial-gradient(ellipse at 80% 10%,var(--navy-lift),var(--navy) 55%,var(--ink));color:var(--cream);padding:64px 0 88px}
+.back{display:inline-block;margin-bottom:32px;font-size:.85rem;color:var(--parchment);text-decoration:none;letter-spacing:.04em}
+.back:hover{color:var(--brass-hover)}
+.profile-grid{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:56px;align-items:center}
+.portrait{border-radius:var(--r);overflow:hidden;border:1px solid rgba(184,145,74,.4);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
+.profile h1{color:var(--bone);font-size:clamp(2.6rem,6vw,4rem)}
+.profile p{color:var(--parchment);max-width:56ch;margin:0 0 16px;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 24px;padding:0}
+.chips li{border:1px solid rgba(184,145,74,.5);color:var(--brass-hover);border-radius:999px;padding:4px 14px;font-size:.8rem;letter-spacing:.04em}
+.profile .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+
+.avail{background:var(--cream);padding:64px 0}
+.avail .eyebrow{color:var(--brass-text)}
+.avail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:28px}
+.avail-head h2{margin:0}
+.status{display:flex;align-items:center;gap:10px;margin:0;padding:10px 18px;border-radius:999px;background:var(--bone);border:1px solid var(--parchment);font-weight:600;font-size:.95rem}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brass)}
+.status[data-state="now"]::before{background:#3E8E41;box-shadow:0 0 0 4px rgba(62,142,65,.2)}
+.status[data-state="off"]::before{background:var(--accent)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;list-style:none;margin:0;padding:0}
+.week li{background:var(--bone);border:1px solid var(--parchment);border-radius:var(--r);padding:16px 10px;text-align:center}
+.week b{display:block;font-family:var(--serif);font-size:1.05rem;margin-bottom:6px}
+.week span{font-size:.85rem;color:var(--walnut-lift)}
+.week .off span{color:#8A7F72;font-style:italic}
+.week .today{background:var(--navy);border-color:var(--brass);color:var(--cream);box-shadow:0 8px 24px rgba(14,42,59,.25)}
+.week .today span{color:var(--parchment)}
+.week .today small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-hover);margin-bottom:4px;font-weight:600}
+.avail-note{margin:20px 0 0;font-size:.88rem;color:var(--walnut-lift)}
+
+.services .eyebrow{color:var(--brass-text)}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;list-style:none;margin:32px 0 0;padding:0}
+.svc-grid li{padding:18px 0;border-bottom:1px solid var(--parchment)}
+.svc-grid b{display:block;font-family:var(--serif);font-size:1.2rem}
+.svc-grid span{font-size:.92rem;color:var(--walnut-lift)}
+.svc-note{margin:24px 0 0;font-size:.9rem;color:var(--walnut-lift)}
+
+.gallery{color:var(--cream)}
+.gallery-head p{color:var(--parchment);margin:0}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:40px 0 0;padding:0}
+.gal-grid button{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:var(--r);overflow:hidden}
+.gal-grid button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.gal-grid img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .3s}
+.gal-grid button:hover img{transform:scale(1.04)}
+.gal-empty{aspect-ratio:1;border:1px dashed rgba(184,145,74,.45);border-radius:var(--r);display:grid;place-items:center;text-align:center;color:var(--parchment);font-size:.85rem;background:var(--walnut-lift)}
+.gal-empty svg{width:32px;height:32px;fill:var(--brass);display:block;margin:0 auto 8px;opacity:.7}
+
+dialog.lightbox{border:0;padding:0;background:none;max-width:min(92vw,900px)}
+dialog.lightbox::backdrop{background:rgba(7,24,33,.92)}
+dialog.lightbox img{max-height:85vh;width:auto;margin:0 auto;border-radius:var(--r)}
+dialog.lightbox .close{position:fixed;top:16px;right:16px;width:48px;height:48px;border:0;border-radius:50%;background:var(--bone);color:var(--navy);font-size:1.6rem;cursor:pointer}
+
+.more-barbers{background:var(--ink);color:var(--cream);padding:64px 0}
+.more-barbers ul{display:flex;flex-wrap:wrap;gap:28px;list-style:none;margin:24px 0 0;padding:0}
+.more-barbers a{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font-size:.9rem;color:var(--cream)}
+.more-barbers img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid rgba(184,145,74,.4);transition:border-color .2s}
+.more-barbers a:hover img{border-color:var(--brass)}
+
+@media (max-width:900px){.profile-grid{grid-template-columns:1fr;gap:36px}.portrait{max-width:420px}.gal-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.week{grid-template-columns:1fr;gap:6px}.week li{display:flex;align-items:center;padding:12px 16px;text-align:left}.week li span{margin-left:auto}.week b{margin:0}.week .today small{display:inline;margin:0 8px 0 0}.svc-grid{grid-template-columns:1fr}.gal-grid{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="index.html"><img src="images/logo-light.png" alt="Gentleman's Barbershop"></a>
+    <ul>
+      <li><a href="index.html#about">The Shop</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#mission">Our Mission</a></li>
+      <li><a href="index.html#team">Barbers</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+    </ul>
+    <a class="btn btn-brass" href="index.html#book">Book Now</a>
+  </nav>
+</header>
+<main>
+<section class="profile">
+  <div class="wrap">
+    <a class="back" href="index.html#team">&larr; All barbers</a>
+    <div class="profile-grid">
+      <div class="portrait"><img id="b-photo" src="" alt=""></div>
+      <div>
+        <p class="eyebrow" id="b-role"></p>
+        <h1 id="b-name"></h1>
+        <ul class="chips" id="b-chips"></ul>
+        <div id="b-bio"></div>
+        <div class="ctas">
+          <a class="btn btn-brass" href="#availability" id="b-book">Book with this barber</a>
+          <a class="btn btn-line" href="tel:+14352388005">Call the shop</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="avail" id="availability" aria-labelledby="b-avail-title">
+  <div class="wrap">
+    <div class="avail-head">
+      <div>
+        <p class="eyebrow">Availability</p>
+        <h2 id="b-avail-title">When to find them</h2>
+      </div>
+      <p class="status" id="b-status"></p>
+    </div>
+    <ol class="week" id="b-week"></ol>
+    <p class="avail-note">Hours are in Cedar City time. Walk-ins are welcome while your barber is in, or book ahead to hold your spot.</p>
+  </div>
+</section>
+
+<section class="services">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h2 id="b-svc-title">Services</h2>
+    <hr class="rule">
+    <ul class="svc-grid" id="b-services"></ul>
+    <p class="svc-note">Walk-ins welcome. Call or book online to save your spot.</p>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="wrap">
+    <div class="gallery-head">
+      <p class="eyebrow">Recent Work</p>
+      <h2 id="b-gal-title">Gallery</h2>
+      <p>Tap a photo to see it full size.</p>
+    </div>
+    <ul class="gal-grid" id="b-gallery"></ul>
+  </div>
+</section>
+
+<section class="more-barbers">
+  <div class="wrap">
+    <p class="eyebrow">More barbers</p>
+    <ul id="b-others"></ul>
+  </div>
+</section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Gallery photo">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <img id="lb-img" src="" alt="">
+</dialog>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="index.html"><img src="images/logo-light.png" alt="Gentleman's Barbershop"></a>
+        <p>Traditional cuts, fades, beard grooming and hot-lather straight razor shaves in Cedar City since our Grooming Lounge days.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/gentlemansgroomingloungecedar/" aria-label="Instagram" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM21.9 7.1c-.1-1.6-.4-3-1.6-4.2S17.7 1.3 16.1 1.2C14.4 1.1 9.6 1.1 7.9 1.2 6.3 1.3 4.9 1.6 3.7 2.8S2.1 5.5 2 7.1c-.1 1.7-.1 6.5 0 8.2.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.7.1 6.5.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.2-1.7.2-6.5.1-8.2Zm-2.3 10.2a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.8.4s-4.5.1-5.8-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.8s-.1-4.5.4-5.8a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.4-.4 5.8-.4s4.5-.1 5.8.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.8s.1 4.5-.4 5.8Z"/></svg></a>
+          <a href="http://fb.me/GentlemansGroomingLoungeCedarCityBarber" aria-label="Facebook" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.6L14 1.5c-4 0-4.9 3-4.9 4.9v2.1H6.8v4h2.3V22.5H14v-10h3.3l.4-4H14Z"/></svg></a>        </div>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p><a href="https://maps.google.com/?cid=15516674766551137767" rel="noopener" target="_blank">413 South Main St.<br>Cedar City, UT 84720</a></p>
+        <p><a href="tel:+14352388005">(435) 238-8005</a></p>
+        <p>Walk-ins welcome</p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul class="hours">
+          <li><span>Mon – Fri</span><span>9:30 – 6:30</span></li>
+          <li><span>Saturday</span><span>9:00 – 1:00</span></li>
+          <li><span>Sunday</span><span>Closed</span></li>
+          <li><span>Holidays</span><span>Closed</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#book">Book an Appointment</a></li>
+          <li><a href="index.html#about">The Shop</a></li>
+          <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#mission">Our Mission</a></li>
+          <li><a href="index.html#team">Meet the Barbers</a></li>
+          <li><a href="index.html#reviews">Customer Reviews</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Closed Dec. 25 through Jan. 1. Thank you for your continued support.</span>
+      <span>&copy; 2026 Gentleman's Barbershop, Cedar City, Utah</span>
+    </div>
+  </div>
+</footer>
+
+<script src="barbers.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get('id');
+const b = BARBERS.find(x => x.id === id);
+if (!b) location.replace('index.html#team'); // unknown id: back to the team list
+else {
+  const first = b.name.split(' ')[0];
+  const $ = s => document.getElementById(s);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+  document.title = `${b.name} | Gentleman's Barbershop, Cedar City`;
+  $('b-photo').src = `images/team/${b.id}.jpg`;
+  $('b-photo').alt = `Barber ${b.name}`;
+  $('b-role').textContent = b.role;
+  $('b-name').textContent = b.name;
+  $('b-book').textContent = `Book with ${first}`;
+  // Main Book links go to the homepage form with this barber preselected.
+  document.querySelectorAll('a[href="index.html#book"]').forEach(a => a.href = `index.html?barber=${b.id}#book`);
+  b.specialties.forEach(s => $('b-chips').append(el('li', '', s)));
+  b.bio.forEach(p => $('b-bio').append(el('p', '', p)));
+
+  $('b-avail-title').textContent = `When to find ${first}`;
+  const now = cedarCityNow(), st = availability(b.hours, now.day, now.hour);
+  $('b-status').textContent = st.text;
+  $('b-status').dataset.state = st.state;
+  // Week strip starting Monday; today is highlighted.
+  [1, 2, 3, 4, 5, 6, 0].forEach(d => {
+    const t = b.hours[d], li = el('li', [t ? '' : 'off', d === now.day ? 'today' : ''].join(' ').trim());
+    if (d === now.day) li.append(el('small', '', 'Today'));
+    li.append(el('b', '', DAYS[d].slice(0, 3)), el('span', '', t ? `${fmtTime(t[0])} – ${fmtTime(t[1])}` : 'Off'));
+    $('b-week').append(li);
+  });
+
+  $('b-svc-title').textContent = `What ${first} offers`;
+  b.services.forEach(([name, desc]) => {
+    const li = el('li'); li.append(el('b', '', name), el('span', '', desc)); $('b-services').append(li);
+  });
+
+  $('b-gal-title').textContent = `${first}'s cuts`;
+  const lb = $('lightbox');
+  if (b.gallery.length) {
+    b.gallery.forEach(src => {
+      const li = el('li'), btn = el('button'), img = el('img');
+      btn.type = 'button'; img.src = src; img.alt = `Haircut by ${b.name}`; img.loading = 'lazy';
+      btn.setAttribute('aria-label', 'View photo full size');
+      btn.onclick = () => { $('lb-img').src = src; $('lb-img').alt = img.alt; lb.showModal(); };
+      btn.append(img); li.append(btn); $('b-gallery').append(li);
+    });
+  } else {
+    // placeholder tiles until the shop sends photos
+    for (let i = 0; i < 6; i++) {
+      const li = el('li', 'gal-empty');
+      li.innerHTML = '<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 7.4A3.5 3.5 0 1 0 8 9.9l2.2 2.1L8 14.1a3.5 3.5 0 1 0 1.6 2.5L12 14.4l7.6 7.1H22L9.6 7.4ZM6.5 8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm0 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM22 2.5h-2.4l-5.9 5.6 1.7 1.6L22 2.5Z"/></svg>Photos coming soon</div>';
+      $('b-gallery').append(li);
+    }
+  }
+  lb.querySelector('.close').onclick = () => lb.close();
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  BARBERS.filter(x => x.id !== b.id).forEach(o => {
+    const li = el('li'), a = el('a'), img = el('img');
+    a.href = `barber.html?id=${o.id}`; img.src = `images/team/${o.id}.jpg`; img.alt = ''; img.loading = 'lazy';
+    a.append(img, o.name.split(' ')[0]); li.append(a); $('b-others').append(li);
+  });
+}
+</script>
+</body>
+</html>
